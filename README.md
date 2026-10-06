@@ -32,7 +32,6 @@
     </li>
     <li><a href="#how-to-play">How To Play</a></li>
     <li><a href="#class-structure">Class structure</a></li>
-    <li><a href="#checklist">Checklist</a></li>
     <li><a href="#contact">Contact</a></li>
     <li><a href="#acknowledgments">Acknowledgments</a></li>
   </ol>
@@ -146,30 +145,10 @@ The general rule followed here: if something *is a* game object and shares the s
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 
-<!-- CHECKLIST -->
-## Checklist
-
-- [x] Accept / set up github project
-- [x] week 01 topics applied
-    - [x] const keyword applied proactively (variables, functions,..)
-    - [x] static keyword applied proactively (class variables, static functions,..)
-    - [x] object composition (optional)
-- [x] week 02 topics applied
-- [x] week 03 topics applied
-- [x] week 04 topics applied
-- [x] week 05 topics applied
-- [x] week 06 topics applied
-- [x] week 07 topics applied
-- [x] week 08 topics applied
-- [ ] week 09 topics applied (optional)
-- [x] week 10 topics applied (optional)
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
 <!-- CONTACT -->
 ## Contact
 
-LinkedIn - [LinkedIn](https://www.linkedin.com/in/kaat-verheyden/)
+LinkedIn - [LinkedIn/kaat-verheyden](https://www.linkedin.com/in/kaat-verheyden/)
 
 Project Link: [https://github.com/MadK1tKat/FireboyAndWatergirl](https://github.com/HowestDAE/gd12-KaatVerheyden/)
 
