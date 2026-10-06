@@ -25,9 +25,6 @@
   <summary>Table of Contents</summary>
   <ol>
     <li>
-      <a href="#about-the-project">About The Project</a>
-    </li>
-    <li>
       <a href="#my-version">My version</a>
     </li>
     <li>
@@ -42,47 +39,19 @@
 </details>
 
 
-
-<!-- ABOUT THE PROJECT -->
-## About The Project
-
-<img width="801" height="600" alt="image" src="https://github.com/user-attachments/assets/5e90c678-181e-4d4e-ada4-6fc6d61b69fb" />
-
-
-Here's why I chose this game:
-
-* **Multiple different mechanics:** The game includes switches, moving platforms, colored doors, and dangerous elements like water and lava. These mechanics make each level feel like a puzzle that requires thinking and strategy.
-
-* **Two-player cooperative gameplay:** Each player controls one character and both must work together to finish the level, which encourages teamwork and communication.
-
-* **Puzzle-solving and logic:** Players need to think about timing, movement, and how the environment works to progress — making the game genuinely interesting to recreate.
-
-* **Personal motivation:** I used to play this a lot with my sibling. It brings back good memories and made the whole project more enjoyable to work on.
-
-
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
 ## My version
 
 This section gives a clear and detailed overview of which parts of the original game I planned to make.
 
-### The minimum I will most certainly develop:
-* Menu, selecting levels and the 2 first levels
+### I developed:
+* Menu, selecting levels and the 3 first levels
 * Player movement with collisions 
 * Water, lava & green liquid
 * Switches, buttons and moving platforms
 * Physics platforms hanging from chains
-* End doors
+* Wind blowers
+* Exit doors
 
-### What I will probably make as well:
-* 3rd level with wind blowers
-* ..
-
-### What I plan to create if I have enough time left:
-* Extra levels with included new mechanics like raycasting
-* .. 
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -109,7 +78,7 @@ Explain which project (version) must be run.
 # How to play
 
 Guide both Fireboy and Watergirl through the Forest Temple to their matching exit doors simultaneously.
-Each character has unique weaknesses - Fireboy dies in water, Watergirl dies in fire, and both die in the green toxic pools.
+Each character has unique weaknesses - Fireboy dies in water, Watergirl dies in fire, and both die in the green toxic liquid.
 
 ### Controls
 
@@ -126,7 +95,7 @@ Each character has unique weaknesses - Fireboy dies in water, Watergirl dies in 
 * Both players must reach their doors to complete the level
 * Fireboy can walk through lava pools safely, Watergirl can walk through water pools safely
 * Neither character can survive the **green toxic pools**
-* Collect the matching colored gems along the way for bonus points
+* Collect the matching coloured gems along the way for bonus points
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -200,9 +169,9 @@ The general rule followed here: if something *is a* game object and shares the s
 <!-- CONTACT -->
 ## Contact
 
-Your Name - kaat.verheyden@student.howest.be
+LinkedIn - [LinkedIn](https://www.linkedin.com/in/kaat-verheyden/)
 
-Project Link: [https://github.com/your_username/repo_name](https://github.com/HowestDAE/gd12-KaatVerheyden/)
+Project Link: [https://github.com/MadK1tKat/FireboyAndWatergirl](https://github.com/HowestDAE/gd12-KaatVerheyden/)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -210,9 +179,6 @@ Project Link: [https://github.com/your_username/repo_name](https://github.com/Ho
 <!-- ACKNOWLEDGMENTS -->
 ## Acknowledgments
 
-Use this space to list resources you find helpful and would like to give credit to. 
-
-* [Example 1: cpp reference on std::vector](https://en.cppreference.com/w/cpp/container/vector)
 * [Sprite Resources](https://www.spriters-resource.com/browser_games/fireboyandwatergirltheforesttemple/)
 * [Sprite Resources](https://make.gamefroot.com/games/remix/531696)
 
