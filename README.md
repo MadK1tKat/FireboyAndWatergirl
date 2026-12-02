@@ -4,7 +4,7 @@
 <br />
 <div align="center">
 
-  <h2 align="center">Fireboy and Watergirl: The Forest Temple</h2>
+  <h2 align="center">Remake: Fireboy and Watergirl: The Forest Temple</h2>
 
   <p align="center">
     Platformer
