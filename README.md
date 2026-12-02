@@ -64,7 +64,7 @@ This is an example of how to list things you need to use the software and how to
 ### How to run the project
 
 Explain which project (version) must be run.
-* no extra steps required
+* No extra steps required
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
