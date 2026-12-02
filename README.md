@@ -40,9 +40,6 @@
 
 ## My version
 
-This section gives a clear and detailed overview of which parts of the original game I planned to make.
-
-### I developed:
 * Menu, selecting levels and the 3 first levels
 * Player movement with collisions 
 * Water, lava & green liquid
