@@ -48,10 +48,16 @@ public:
 private:
 	
 	Vector2f m_Velocity{};
-	const float m_Speed{ 160.f };
+	//const float m_Speed{ 160.f };				//constexpr == implicitly const //static == shared by all players, not one copy each
+	static constexpr float m_Speed{ 160.f };	//constexpr == constant expression > guarantees the value is known at compile time and implies const
 	bool m_IsGrounded{false};
 	int m_NumFramesHead{};
 	int m_NumColsHead{};
+
+	static constexpr int s_BodyCols{ 9 };    // columns in the walking sprite sheet
+	static constexpr int s_BodyRows{ 1 };
+	static constexpr int s_BodyFrames{ 9 };
+	static constexpr int s_DrawScale{ 3 };
 
 	MovementState m_MovementState{ MovementState::none };
 	AnimationState m_AnimationState{ AnimationState::none };
@@ -68,7 +74,11 @@ private:
 	bool m_EndSequence{ };
 
 	std::vector<SoundEffect*> m_SoundEffects;
-
+	enum SoundIndex {
+		jumpFireSound = 0,    
+		jumpWaterSound = 1,   
+		deathSound = 2        
+	};
 	
 	void CollisionUpdate(float elapsedSec, const std::vector<std::vector<Vector2f>>& groundVertices);
 	void UpdateAnimations(float elapsedSec);

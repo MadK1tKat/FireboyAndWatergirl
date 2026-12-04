@@ -9,10 +9,11 @@
 
 int MenuManager::m_NumOfMenus{};
 Rectf MenuManager::m_DstRectMenu{};
-Texture* MenuManager::m_pImgMenu{};
+//Texture* MenuManager::m_pImgMenu{};
+std::weak_ptr<Texture> MenuManager::s_SharedMenuImg{};
 
 MenuManager::MenuManager(const Rectf& viewPort)
-	: m_pSettingsButton{ new MenuButton{Vector2f(viewPort.width * 0.05f,viewPort.height * 0.065f), 200, 70, 4}}	///ASK TEACHER if init here or under { bcs its dynamically allocated
+	: m_pSettingsButton{ new MenuButton{Vector2f(viewPort.width * 0.05f,viewPort.height * 0.065f), 200, 70, 4}}	
 	, m_pSettingsPauseButton{ new MenuButton{Vector2f(viewPort.width * 0.825f,viewPort.height * 0.75f), 200, 70, 4}}	
 	, m_pSoundButton{ new MenuButton{Vector2f(viewPort.width * 0.35f,viewPort.height * 0.5f), 200*1.5f, 70 * 1.5f, 10} }
 	, m_pMusicButton{ new MenuButton{Vector2f(viewPort.width * 0.65f,viewPort.height * 0.5f), 200 * 1.5f, 70 * 1.5f, 7} }
@@ -31,16 +32,19 @@ MenuManager::MenuManager(const Rectf& viewPort)
 	, m_pLevel3Button{ new LevelButton{Vector2f(viewPort.width *0.501f, viewPort.height * 0.32f), LevelButton::LevelIcon::hexagon } }
 	, m_pMenuMusic{ new SoundStream{"Sounds/Music.mp3"}}
 {
-	m_NumOfMenus++;
-	if (m_pImgMenu == nullptr)
-	{
+	/*m_NumOfMenus++;
+	if (m_pImgMenu == nullptr) {
 		m_pImgMenu = new Texture("Menu_Pause.png");
 		m_DstRectMenu = Rectf(viewPort.width * 0.5f - m_pImgMenu->GetWidth() * 0.5f, viewPort.height * 0.5f - m_pImgMenu->GetHeight() * 0.5f, m_pImgMenu->GetWidth(), m_pImgMenu->GetHeight());
+	}*/
+	m_pImgMenu = s_SharedMenuImg.lock();
+	if (!m_pImgMenu) {
+		m_pImgMenu = std::make_shared<Texture>("Menu_Pause.png");
+		s_SharedMenuImg = m_pImgMenu;
+		m_DstRectMenu = Rectf(viewPort.width * 0.5f - m_pImgMenu->GetWidth() * 0.5f, viewPort.height * 0.5f - m_pImgMenu->GetHeight() * 0.5f, m_pImgMenu->GetWidth(), m_pImgMenu->GetHeight());
 	}
-	//m_pLevelButtons.push_back(new LevelButton{ Vector2f{viewPort.width * 0.5f, viewPort.height * 0.14f}, LevelButton::LevelIcon::hexagon });
-	//m_pLevelButtons.push_back(new LevelButton{ Vector2f(viewPort.width * 0.533f, viewPort.height * 0.235f), LevelButton::LevelIcon::hexagon });
-	if (m_pMenuMusic->IsLoaded())
-	{
+
+	if (m_pMenuMusic->IsLoaded()) {
 		m_pMenuMusic->Play(true);
 		m_pMenuMusic->SetVolume(20);
 	}
@@ -48,12 +52,19 @@ MenuManager::MenuManager(const Rectf& viewPort)
 
 MenuManager::~MenuManager()
 {
-	m_NumOfMenus--;
+	/*m_NumOfMenus--;
 	if (m_NumOfMenus == 0)
 	{
 		delete m_pImgMenu;
 		m_pImgMenu = nullptr;
+	}*/
+	m_pImgMenu.reset();              // this menu stops using the texture
+	if (s_SharedMenuImg.expired())   // no other MenuManager is still using it
+	{
+		s_SharedMenuImg.reset(); 
 	}
+
+
 	delete m_pBackButton;
 	delete m_pButton;
 

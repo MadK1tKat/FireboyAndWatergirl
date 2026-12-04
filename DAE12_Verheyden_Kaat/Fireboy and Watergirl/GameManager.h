@@ -1,4 +1,5 @@
 #pragma once
+#include <memory>
 class Camera;
 class Player;
 #include "MenuButton.h"
@@ -36,10 +37,15 @@ private:
 	MenuManager::Level m_Level{ MenuManager::Level::Level1 };
 	MenuManager::GameState m_MenuState{ MenuManager::GameState::startMenu};
 
-	const Texture* m_pStartMenu{ new Texture{"Menu_StartScreen.png"} };
-	const Texture* m_pSelectMenu{ new Texture{"Menu_LevelSelect.png"} };
+	//make something a unique_ptr when something is large or heavy
+	//const Texture* m_pStartMenu{ new Texture{"Menu_StartScreen.png"} };
+	std::unique_ptr<const Texture> m_pStartMenu{ std::make_unique<const Texture>("Menu_StartScreen.png") };
+	//const Texture* m_pSelectMenu{ new Texture{"Menu_LevelSelect.png"} };
+	std::unique_ptr<const Texture> m_pSelectMenu{ std::make_unique<const Texture>("Menu_LevelSelect.png")};
 
-	LevelManager* m_pLevelManager{};
+	//LevelManager* m_pLevelManager{};
+	std::unique_ptr<LevelManager> m_pLevelManager{std::make_unique<LevelManager>(m_ViewPort)};
+	
 	Player* m_pMenuFireboy{}, * m_pMenuWatergirl{};
 	Camera* m_pCamera{};
 	MenuManager* m_pMenuManager{};

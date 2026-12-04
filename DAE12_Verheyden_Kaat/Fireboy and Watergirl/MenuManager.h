@@ -1,4 +1,5 @@
 #pragma once
+#include <memory>
 class MenuButton;
 class Player;
 class LevelButton;
@@ -21,12 +22,12 @@ public:
 		Level1 = 1, Level2 = 2, Level3 = 3
 	};
 
-	explicit MenuManager(const Rectf& viewPort) ;
+	explicit MenuManager(const Rectf& viewPort) ;							//constructor
 	explicit MenuManager(const MenuManager& other) = delete;				//copy contructor
 	MenuManager& operator=(const MenuManager& other) = delete;				//copy assignment
 	explicit MenuManager(MenuManager&& other) = delete;						//move contructor
 	MenuManager& operator=(MenuManager&& other) = delete;					//move assignemnt
-	~MenuManager();
+	~MenuManager();															//destructor
 
 	void Draw(const GameState& state, const Level& level) const;
 	void Click(GameState& state, Level& level, const Vector2f& mousePos, LevelManager& levelManager);
@@ -44,7 +45,13 @@ private:
 	SoundStream* m_pMenuMusic{};
 	SoundEffect* m_pSoundEffects{};
 
-	static Texture* m_pImgMenu;
+	//static Texture* m_pImgMenu;
+	static std::weak_ptr<Texture> s_SharedMenuImg;
+	std::shared_ptr<Texture> m_pImgMenu;
+	//OR std::unique_ptr<Texture> m_pImgMenu; //and in MenuManager.cpp constructor //m_pImgMenu = std::make_unique<Texture>("Menu_Pause.png"); 
+	//then can delete weak_ptr and code in ~destructor
+	//u only create 1 menuManager so the tex never actually gets shared so ^ == better actaully 
+
 	static Rectf m_DstRectMenu;
 	GameState m_GameState{ GameState::startMenu }; 
 	static int m_NumOfMenus;

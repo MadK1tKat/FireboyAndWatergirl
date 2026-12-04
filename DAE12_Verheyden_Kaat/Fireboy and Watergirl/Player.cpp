@@ -6,13 +6,13 @@
 
 
 Player::Player(const std::string& namePlayer, const Vector2f& position)
-	: GameObject{ namePlayer + "_Walking", 9, 9, Rectf(position.x, position.y, 0,0) }
+	: GameObject{ namePlayer + "_Walking", s_BodyCols, s_BodyFrames, Rectf(position.x, position.y, 0,0) }
 	, m_BoundsHead{ m_Bounds }
 	, m_EndSequence{ false }
 	, m_MovementState{ MovementState::none }
 {
-	m_Bounds.width = m_pSprite->GetTextureBounds().width / (9 * 3);
-	m_Bounds.height = m_pSprite->GetTextureBounds().height / (1 * 3);
+	m_Bounds.width = m_pSprite->GetTextureBounds().width / (s_BodyCols * s_DrawScale);
+	m_Bounds.height = m_pSprite->GetTextureBounds().height / (s_BodyRows * s_DrawScale);
 
 	m_SoundEffects.push_back(new SoundEffect{ "Sounds/SE_Jump_fb.mp3" });
 	m_SoundEffects.push_back(new SoundEffect{ "Sounds/SE_Jump_wg.mp3" });
@@ -127,7 +127,8 @@ void Player::CollisionUpdate(float elapsedSec, const std::vector<std::vector<Vec
 	float const gravity{ m_Speed * elapsedSec };
 	utils::HitInfo hitInfo{};
 
-	float maxSlopeCos{ .707f }; //45°
+	//float maxSlopeCos{ .707f }; //45°
+	constexpr float maxSlopeCos{ .707f };
 	Vector2f worldUp{ 0,1 };
 
 	m_Bounds.bottom += m_Velocity.y * elapsedSec;
@@ -135,7 +136,6 @@ void Player::CollisionUpdate(float elapsedSec, const std::vector<std::vector<Vec
 	m_BoundsHead.left = m_Bounds.left - (m_BoundsHead.width * 0.4f);
 
 	//VERTICAL (FLOOR)
-
 	const Vector2f topMiddle{ m_Bounds.left + m_Bounds.width / 2, m_Bounds.bottom + m_Bounds.height };
 	const Vector2f bottomMiddle{ m_Bounds.left + m_Bounds.width / 2, m_Bounds.bottom - 1 };
 
@@ -149,7 +149,7 @@ void Player::CollisionUpdate(float elapsedSec, const std::vector<std::vector<Vec
 			SetPosition(hitInfo.intersectPoint.x - m_Bounds.width / 2, hitInfo.intersectPoint.y + 1);
 
 			float groundDot = hitInfo.normal.DotProduct(worldUp);
-			float slideThreshhold{ .90f };
+			float constexpr slideThreshhold{ .90f };
 
 			if (groundDot < slideThreshhold && groundDot > 0)
 			{
@@ -216,17 +216,16 @@ void Player::CollisionUpdate(float elapsedSec, const std::vector<std::vector<Vec
 
 void Player::HandleMovement(float elapsedSec, int level)
 {
-
 	switch (m_MovementState)
 	{
 	case MovementState::jump:
 		switch (m_Color)
 		{
 		case TypeObjects::fire:
-			m_SoundEffects[0]->Play(0);
+			m_SoundEffects[jumpFireSound]->Play(0);
 			break;
 		case TypeObjects::water:
-			m_SoundEffects[1]->Play(0);
+			m_SoundEffects[jumpWaterSound]->Play(0);
 			break;
 		}
 		m_AnimationState = AnimationState::up;
@@ -241,8 +240,6 @@ void Player::HandleMovement(float elapsedSec, int level)
 			m_Velocity.y = m_Speed * 1.7f;
 			break;
 		}
-		
-
 		m_BoundsHead.bottom += elapsedSec * m_Speed;
 		m_IsGrounded = false;
 		break;
@@ -353,7 +350,7 @@ bool Player::IsAlive() const
 void Player::Dies()
 {
 	m_Alive = false;
-	m_SoundEffects[2]->Play(0);
+	m_SoundEffects[deathSound]->Play(0);
 
 }
 void Player::ResetLife()

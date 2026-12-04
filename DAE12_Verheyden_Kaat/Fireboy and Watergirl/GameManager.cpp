@@ -44,7 +44,7 @@ void GameManager::Draw() const
 
 void GameManager::DrawStartMenuBackground() const
 {
-	const int floorHeight{ 70 };
+	constexpr int floorHeight{ 70 };
 	m_pStartMenu->Draw(m_ViewPort);
 	m_pMenuFireboy->Draw(m_ViewPort.width / 4, floorHeight);
 	m_pMenuWatergirl->Draw(m_ViewPort.width / 4 * 3, floorHeight);
@@ -109,10 +109,10 @@ void GameManager::Update(float elapsedSec)
 }
 GameManager::~GameManager()
 {
-	delete m_pSelectMenu;
-	m_pSelectMenu = nullptr;
-	delete m_pStartMenu;
-	m_pStartMenu = nullptr;
+	//delete m_pSelectMenu;
+	//m_pSelectMenu = nullptr;
+	//delete m_pStartMenu;
+	//m_pStartMenu = nullptr;
 
 	delete m_pLevelBackground;
 	m_pLevelBackground = nullptr;
@@ -126,7 +126,7 @@ GameManager::~GameManager()
 	delete m_pMenuFireboy;
 	delete m_pMenuWatergirl;
 	delete m_pCamera;
-	delete m_pLevelManager;
+	//delete m_pLevelManager;
 	delete m_pMenuManager;
 }
 
