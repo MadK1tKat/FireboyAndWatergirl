@@ -40,7 +40,7 @@
 
 ## My version
 
-* Menu, selecting levels and the 3 first levels
+* Menu, level select and 3 levels
 * Player movement with collisions 
 * Water, lava & green liquid
 * Switches, buttons and moving platforms
