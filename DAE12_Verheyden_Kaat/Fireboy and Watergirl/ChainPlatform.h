@@ -2,6 +2,7 @@
 class Player;
 class Texture;
 #include <vector>
+#include <memory>
 
 class ChainPlatform final
 {
@@ -11,7 +12,7 @@ public:
 	ChainPlatform& operator=(const ChainPlatform& rhs) = delete;
 	explicit ChainPlatform(ChainPlatform&& rhs) = delete;
 	ChainPlatform& operator=(ChainPlatform&& rhs) = delete;
-	~ChainPlatform();
+	//~ChainPlatform();
 
 
 	void Draw() const;
@@ -23,8 +24,10 @@ public:
 	void Reset();
 
 private:
-	static Texture* m_pImg;
-	static int m_NumOfPlatform;
+	//static Texture* m_pImg;
+	static inline std::weak_ptr<Texture> s_pSharedImg;
+	std::shared_ptr<Texture> m_pImg;
+	//static int m_NumOfPlatform;
 	Vector2f m_Position{};
 
 	Rectf m_BoundsChain{};

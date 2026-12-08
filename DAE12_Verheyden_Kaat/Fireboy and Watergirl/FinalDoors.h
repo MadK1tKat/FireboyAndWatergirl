@@ -1,4 +1,5 @@
 #pragma once
+#include <memory>
 class Texture;
 class Player;
 class Sprite;
@@ -12,7 +13,7 @@ public:
 	FinalDoors& operator=(const FinalDoors& other) = delete;
 	FinalDoors(FinalDoors&& other) = delete;
 	FinalDoors& operator=(FinalDoors&& other) = delete;
-	~FinalDoors();
+	//~FinalDoors();
 
 	void Draw() const;
 	void SetPosition(const Vector2f& positionFire, const Vector2f& positionWater);
@@ -20,14 +21,17 @@ public:
 	void Reset();
 
 private:
-	static Texture* m_pImg;
+	static inline std::weak_ptr<Texture> s_pSharedImg; 
+	std::shared_ptr<Texture> m_pImg;
 	Vector2f m_PositionFire{}, m_PositionWater{};
 	static int m_NumOfDoors;
 	float m_FrameWidth{}, m_FrameHeight{};
 	float m_DoorOpeningFire{}, m_DoorOpeningWater{};
 	bool m_EndSequence{false};
-	Sprite* m_pSpriteWater, *m_pSpriteFire;
+	std::unique_ptr<Sprite> m_pSpriteWater;
+	std::unique_ptr<Sprite> m_pSpriteFire;
 	int m_WaitCounterEnd{0};
-	static SoundEffect* m_pDoorSound;
+	//static SoundEffect* m_pDoorSound;
+	static inline std::unique_ptr<SoundEffect> m_pDoorSound;
 };
 

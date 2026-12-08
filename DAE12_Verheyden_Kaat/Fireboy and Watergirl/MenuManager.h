@@ -46,7 +46,7 @@ private:
 	SoundEffect* m_pSoundEffects{};
 
 	//static Texture* m_pImgMenu;
-	static std::weak_ptr<Texture> s_SharedMenuImg;
+	static inline std::weak_ptr<Texture> s_SharedMenuImg;  //lets u define a static member inside the header
 	std::shared_ptr<Texture> m_pImgMenu;
 	//OR std::unique_ptr<Texture> m_pImgMenu; //and in MenuManager.cpp constructor //m_pImgMenu = std::make_unique<Texture>("Menu_Pause.png"); 
 	//then can delete weak_ptr and code in ~destructor
@@ -54,7 +54,7 @@ private:
 
 	static Rectf m_DstRectMenu;
 	GameState m_GameState{ GameState::startMenu }; 
-	static int m_NumOfMenus;
+	//static int m_NumOfMenus;
 	Rectf m_ViewPort{};
 
 	bool m_SoundsEffects{true};

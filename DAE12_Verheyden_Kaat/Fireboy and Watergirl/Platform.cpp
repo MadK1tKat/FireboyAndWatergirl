@@ -3,8 +3,8 @@
 #include "SoundEffect.h"
 
 
-int Platform::m_NumOfPlatform{};
-SoundEffect* Platform::m_pPlatformSound{};
+//int Platform::m_NumOfPlatform{};
+//SoundEffect* Platform::m_pPlatformSound{};
 
 
 Platform::Platform(const Orient& orientation, const ColorsObjects& color, const Vector2f& pos, const Vector2f& endPos, const bool hasButton)
@@ -33,22 +33,26 @@ Platform::Platform(const Orient& orientation, const ColorsObjects& color, const 
 	}
 
 
-	m_NumOfPlatform++;
-	if (m_pPlatformSound == nullptr)
+	//m_NumOfPlatform++;
+	/*if (m_pPlatformSound == nullptr)
 	{
 		m_pPlatformSound = new SoundEffect{ "Sounds/SE_Platform.wav" };
 		m_pPlatformSound->SetVolume(20);
+	}*/
+	if (!m_pPlatformSound)
+	{
+		m_pPlatformSound = std::make_unique<SoundEffect>("Sounds/SE_Platform.wav");
 	}
 }
 
-Platform::~Platform()
-{
-	m_NumOfPlatform--;
-	if (m_NumOfPlatform == 0)
-	{
-		delete m_pPlatformSound;
-	}
-}
+//Platform::~Platform()
+//{
+//	m_NumOfPlatform--;
+//	if (m_NumOfPlatform == 0)
+//	{
+//		delete m_pPlatformSound;
+//	}
+//}
 
 void Platform::Draw() const
 {

@@ -15,9 +15,9 @@ Levers::Levers(const ColorsObjects& color, const Vector2f& pos)
 	SetCollisionLever();
 }
 
-Levers::~Levers()
-{
-}
+//Levers::~Levers()
+//{
+//}
 
 void Levers::Draw() const
 {

@@ -16,25 +16,12 @@
 #include <concepts>
 #include <vector>
 
-//template<typename T>              //TODO: UPDATE TO C++20
-//concept Drawable = requires(T const& object) {
-//	object.Draw();
-//};
-//
-//template<Drawable T>
-//void DrawAll(const std::vector<T*>& objects)
-//{
-//	for (const T* object : objects) object->Draw();
-//}
-
-
-    
 LevelManager::LevelManager(const Rectf& viewPort)
 	: m_ViewPort{ viewPort }
 	, m_pFireboy{ new Player{"Fireboy", Vector2f(300,250)} }
 	, m_pWatergirl{ new Player{"WaterGirl", Vector2f(400,250) } }
 	, m_pFinalDoors{ new FinalDoors{ Vector2f{0,0}, Vector2f{0,0} } }
-	, m_LevelNumber{1}
+	, m_CurrLvlNumber{1}
 {
 	m_Parser.GetVerticesFromSvgFile("Level_1.svg", m_Level1Collision);
 	m_Parser.GetVerticesFromSvgFile("Level_2.svg", m_Level2Collision);
@@ -49,7 +36,7 @@ LevelManager::LevelManager(const Rectf& viewPort)
 
 void LevelManager::Draw() const
 {
-	switch (m_LevelNumber)
+	switch (m_CurrLvlNumber)
 	{
 	case 1:
 		DrawLevel1();
@@ -66,6 +53,7 @@ void LevelManager::Draw() const
 		DebugDrawLevel(m_CurrLevelCollision);
 	}
 }
+
 void LevelManager::DebugDrawLevel(std::vector<std::vector<Vector2f>>const& currLevel) const
 {
 	utils::SetColor(Color4f(1, 1, 1, 1));
@@ -88,13 +76,16 @@ void LevelManager::DebugClick(const Vector2f& mousePos)
 
 void LevelManager::InitLevel1()
 {
-	m_pPinkButton1Lvl1 = new Button{ GameObject::ColorsObjects::pink, Vector2f{m_ViewPort.width * 0.33f,m_ViewPort.height * 0.68f} };
-	m_pPinkButton2Lvl1 = new Button{ GameObject::ColorsObjects::pink, Vector2f{m_ViewPort.width * 0.87f,m_ViewPort.height * 0.85f} };
-	m_pPinkPlatformLvl1 = new Platform{ Platform::Orient::horizontal, GameObject::ColorsObjects::pink, Vector2f{m_ViewPort.width * 0.975f,m_ViewPort.height * 0.76f}, Vector2f{m_ViewPort.width * 0.975f,m_ViewPort.height * 0.642f},true };
-	m_pYellowPlatformLvl1 = new Platform{ Platform::Orient::horizontal, GameObject::ColorsObjects::yellow, Vector2f{m_ViewPort.width * 0.105f,m_ViewPort.height * 0.64f}, Vector2f{m_ViewPort.width * 0.105f,m_ViewPort.height * 0.525f}, false };
-	m_pYellowLeverLvl1 = new Levers{ GameObject::ColorsObjects::yellow, Vector2f{m_ViewPort.width * 0.3f,m_ViewPort.height * 0.475f} };
-	m_pCubeLvl1 = new PhysicsCube{ Vector2f{m_ViewPort.width * 0.615f, m_ViewPort.height * 0.938f } };
+	m_pPinkButton1Lvl1 = std::make_unique<Button>(GameObject::ColorsObjects::pink, Vector2f{m_ViewPort.width * 0.33f,m_ViewPort.height * 0.68f} );
+	m_pPinkButton2Lvl1 = std::make_unique<Button>(GameObject::ColorsObjects::pink, Vector2f{m_ViewPort.width * 0.87f,m_ViewPort.height * 0.85f} );
+	m_pPinkPlatformLvl1 = std::make_unique<Platform>(Platform::Orient::horizontal, GameObject::ColorsObjects::pink, Vector2f{m_ViewPort.width * 0.975f,m_ViewPort.height * 0.76f}, Vector2f{m_ViewPort.width * 0.975f,m_ViewPort.height * 0.642f},true );
+	m_pYellowPlatformLvl1 = std::make_unique<Platform>(Platform::Orient::horizontal, GameObject::ColorsObjects::yellow, Vector2f{m_ViewPort.width * 0.105f,m_ViewPort.height * 0.64f}, Vector2f{m_ViewPort.width * 0.105f,m_ViewPort.height * 0.525f}, false );
+	m_pYellowLeverLvl1 = std::make_unique<Levers>(GameObject::ColorsObjects::yellow, Vector2f{m_ViewPort.width * 0.3f,m_ViewPort.height * 0.475f} );
+	m_pCubeLvl1 = std::make_unique<PhysicsCube>(Vector2f{m_ViewPort.width * 0.615f, m_ViewPort.height * 0.938f } );
 	
+	m_ButtonLinksLvl1.push_back(ButtonLink{ m_pPinkButton1Lvl1.get(), m_pPinkButton2Lvl1.get(), m_pPinkPlatformLvl1.get() });
+	m_LeverLinksLvl1.push_back(LeverLink{ m_pYellowLeverLvl1.get(), m_pYellowPlatformLvl1.get() });
+
 	//m_pPickupsLvl1.push_back(new Pickup{ Vector2f{m_ViewPort.width * 0.585f,m_ViewPort.height * 0.15f},		Fire });  //OLD VERSION WITHOUT UNIQUE POINTER
 	m_pPickupsLvl1.push_back(std::make_unique<Pickup>(Vector2f{m_ViewPort.width * 0.585f,m_ViewPort.height * 0.15f},		Fire ));
 	m_pPickupsLvl1.push_back(std::make_unique<Pickup>(Vector2f{m_ViewPort.width * 0.24f,	m_ViewPort.height * 0.69f },	Fire ));
@@ -124,19 +115,20 @@ void LevelManager::InitLevel2()
 {
 	const Rectf viewPort{ m_ViewPort };
 
-	m_pWhiteButton1Lvl2= new Button{GameObject::ColorsObjects::white,	Vector2f{viewPort.width * 0.2f,		viewPort.height * 0.45f}} ;
-	m_pWhiteButton2Lvl2= new Button{GameObject::ColorsObjects::white,	Vector2f{viewPort.width * 0.85f,	viewPort.height * 0.45f}} ;
-	m_pGreenButton1Lvl2= new Button{GameObject::ColorsObjects::green,	Vector2f{viewPort.width * 0.75f,	viewPort.height * 1.05f}} ;
-	m_pGreenButton2Lvl2 = new Button{ GameObject::ColorsObjects::green, Vector2f{viewPort.width * 0.33f,	viewPort.height * 1.05f} };
+	//m_pWhiteButton1Lvl2= new Button{GameObject::ColorsObjects::white,	Vector2f{viewPort.width * 0.2f,		viewPort.height * 0.45f}} ;
+	m_pWhiteButton1Lvl2= std::make_unique<Button>(GameObject::ColorsObjects::white,	Vector2f{viewPort.width * 0.2f,		viewPort.height * 0.45f}	) ;
+	m_pWhiteButton2Lvl2=  std::make_unique<Button>(GameObject::ColorsObjects::white,	Vector2f{viewPort.width * 0.85f,	viewPort.height * 0.45f}) ;
+	m_pGreenButton1Lvl2=  std::make_unique<Button>(GameObject::ColorsObjects::green,	Vector2f{viewPort.width * 0.75f,	viewPort.height * 1.05f}) ;
+	m_pGreenButton2Lvl2 = std::make_unique<Button>(GameObject::ColorsObjects::green, Vector2f{viewPort.width * 0.33f,	viewPort.height * 1.05f}	);
 
-	m_pWhitePlatformLvl2= new Platform{ Platform::Orient::vertical, GameObject::ColorsObjects::white, Vector2f{viewPort.width * 0.57f,viewPort.height * 0.45f}, Vector2f{viewPort.width * 0.57f,viewPort.height * 0.65f},true} ;
-	m_pGreenPlatformLvl2= new Platform{ Platform::Orient::horizontal, GameObject::ColorsObjects::green, Vector2f{viewPort.width * 0.63f,viewPort.height * 1.005f}, Vector2f{viewPort.width * 0.5f,viewPort.height * 1.005f},true} ;
+	m_pWhitePlatformLvl2= std::make_unique<Platform>(Platform::Orient::vertical, GameObject::ColorsObjects::white, Vector2f{viewPort.width * 0.57f,viewPort.height * 0.45f}, Vector2f{viewPort.width * 0.57f,viewPort.height * 0.65f},true	) ;
+	m_pGreenPlatformLvl2= std::make_unique<Platform>(Platform::Orient::horizontal, GameObject::ColorsObjects::green, Vector2f{viewPort.width * 0.63f,viewPort.height * 1.005f}, Vector2f{viewPort.width * 0.5f,viewPort.height * 1.005f},true) ;
 	
-	m_ButtonLinksLvl2.push_back(ButtonLink{ m_pWhiteButton1Lvl2, m_pWhiteButton2Lvl2, m_pWhitePlatformLvl2 });
-	m_ButtonLinksLvl2.push_back(ButtonLink{ m_pGreenButton1Lvl2, m_pGreenButton2Lvl2, m_pGreenPlatformLvl2 });
+	m_ButtonLinksLvl2.push_back(ButtonLink{ m_pWhiteButton1Lvl2.get(), m_pWhiteButton2Lvl2.get(), m_pWhitePlatformLvl2.get() });
+	m_ButtonLinksLvl2.push_back(ButtonLink{ m_pGreenButton1Lvl2.get(), m_pGreenButton2Lvl2.get(), m_pGreenPlatformLvl2.get() });
 
-	m_pChainPlatform1Lvl2 = new ChainPlatform{ Vector2f{viewPort.width * 0.7f,viewPort.height * 0.74f} };
-	m_pChainPlatform2Lvl2 = new ChainPlatform{ Vector2f{viewPort.width * 0.34f,viewPort.height * 0.74f} };
+	m_pChainPlatform1Lvl2 = std::make_unique<ChainPlatform>(Vector2f{viewPort.width * 0.7f,viewPort.height * 0.74f} );
+	m_pChainPlatform2Lvl2 = std::make_unique<ChainPlatform>(Vector2f{viewPort.width * 0.34f,viewPort.height * 0.74f} );
 	
 
 	const Liquid::Size size{ Liquid::Size::big };
@@ -145,8 +137,8 @@ void LevelManager::InitLevel2()
 
 	m_pLiquidsLvl2.push_back(std::make_unique<Liquid>(Water,	Vector2f{viewPort.width * 0.635f, viewPort.height * 0.105f}, size ));
 	m_pLiquidsLvl2.push_back(std::make_unique<Liquid>(Water,	Vector2f{viewPort.width * 0.235f, viewPort.height * 0.225f}, size ));
-	m_pLiquidsLvl2.push_back(std::make_unique<Liquid>(Fire,	Vector2f{viewPort.width * 0.235f, viewPort.height * 0.105f}, size	  ));
-	m_pLiquidsLvl2.push_back(std::make_unique<Liquid>(Fire,	Vector2f{viewPort.width * 0.635f, viewPort.height * 0.225f}, size	  ));
+	m_pLiquidsLvl2.push_back(std::make_unique<Liquid>(Fire,		Vector2f{viewPort.width * 0.235f, viewPort.height * 0.105f}, size	  ));
+	m_pLiquidsLvl2.push_back(std::make_unique<Liquid>(Fire,		Vector2f{viewPort.width * 0.635f, viewPort.height * 0.225f}, size	  ));
 	
 
 	m_pPickupsLvl2.push_back(std::make_unique<Pickup>(Vector2f{ viewPort.width * 0.26f, viewPort.height * 0.24f},	Water ));
@@ -228,24 +220,26 @@ void LevelManager::InitLevel3()
 void LevelManager::DrawLevel1() const
 {
 	m_pFinalDoors->Draw();
+	
 	//for (const Pickup* pickUp : m_pPickupsLvl1) {	pickUp->Draw();	}
 	//for (const std::unique_ptr<Pickup>& pickUp : m_pPickupsLvl1) pickUp->Draw();
 	for (const auto& pickUp : m_pPickupsLvl1) pickUp->Draw();
+
+	//for (const Liquid* liquids : m_pLiquidsLvl1){	liquids->Draw(); }
+	for(const auto& liquid : m_pLiquidsLvl1) liquid->Draw();
+	
 	
 	m_pPinkPlatformLvl1->Draw();
 	m_pYellowPlatformLvl1->Draw();
 	m_pFireboy->Draw();
 	m_pWatergirl->Draw();
 
+	
 	m_pPinkButton1Lvl1->Draw();
 	m_pPinkButton2Lvl1->Draw();
 	
 	m_pYellowLeverLvl1->Draw();
 	m_pCubeLvl1->Draw();
-	
-	
-	//for (const Liquid* liquids : m_pLiquidsLvl1){	liquids->Draw(); }
-	for(const auto& liquid : m_pLiquidsLvl1) liquid->Draw();
 }
 void LevelManager::DrawLevel2() const
 {
@@ -255,6 +249,10 @@ void LevelManager::DrawLevel2() const
 	//for(const std::unique_ptr<Pickup>&pickUp : m_pPickupsLvl2) pickUp->Draw();
 	for(const auto& pickUp : m_pPickupsLvl2) pickUp->Draw();
 
+	//for (const Liquid* liquids : m_pLiquidsLvl2){	liquids->Draw(); }
+	for (const auto& liquid : m_pLiquidsLvl2) liquid->Draw();
+
+	
 	m_pChainPlatform1Lvl2->Draw();
 	m_pChainPlatform2Lvl2->Draw();
 	
@@ -267,9 +265,6 @@ void LevelManager::DrawLevel2() const
 	m_pWhiteButton2Lvl2->Draw();
 	m_pGreenButton1Lvl2->Draw();
 	m_pGreenButton2Lvl2->Draw();
-	
-	//for (const Liquid* liquids : m_pLiquidsLvl2){	liquids->Draw(); }
-	for (const auto& liquid : m_pLiquidsLvl2) liquid->Draw();
 }
 void LevelManager::DrawLevel3() const
 {
@@ -292,7 +287,7 @@ void LevelManager::DrawLevel3() const
 void LevelManager::Update(float elapsedSec, MenuManager::GameState& menuState, bool& win)
 {
 	UpdatePlayers(elapsedSec, menuState);
-	switch (m_LevelNumber)
+	switch (m_CurrLvlNumber)
 	{
 	case 1:
 		UpdateLvl1(elapsedSec);
@@ -314,31 +309,40 @@ void LevelManager::UpdateLvl1(float elapsedSec)
 	for (const auto& pickUp : m_pPickupsLvl1) pickUp->PickUp(*m_pFireboy, *m_pWatergirl);
 
 	//for (Liquid* liquids : m_pLiquidsLvl1)
-	for (auto& liquid : m_pLiquidsLvl1) liquid->Update(elapsedSec, m_pFireboy, m_pWatergirl);
+	for (auto& liquid : m_pLiquidsLvl1) liquid->Update(elapsedSec, *m_pFireboy, *m_pWatergirl);
 	
 	m_pCubeLvl1->Update(elapsedSec, *m_pFireboy, *m_pWatergirl, m_CurrLevelCollision);
 	
 	const Rectf boundsFire{ m_pFireboy->GetBounds() };
 	const Rectf boundsWater{ m_pWatergirl->GetBounds() };
 	
-	m_pPinkButton1Lvl1->Update(boundsFire, boundsWater);
-	m_pPinkButton2Lvl1->Update(boundsFire, boundsWater);
+	
 	/*bool buttonPinkPressed{ false };
 	if (m_pPinkButton1Lvl1->CheckButton() || m_pPinkButton2Lvl1->CheckButton())
-	{
-		buttonPinkPressed = true;
-	}
+	{	buttonPinkPressed = true;	}
 	else { buttonPinkPressed = false; }*/
-	const bool buttonPinkPressed{ m_pPinkButton1Lvl1->CheckButton() || m_pPinkButton2Lvl1->CheckButton() };
-	m_pPinkPlatformLvl1->Update(elapsedSec, buttonPinkPressed, m_CurrLevelCollision);
+	//const bool buttonPinkPressed{ m_pPinkButton1Lvl1->CheckButton() || m_pPinkButton2Lvl1->CheckButton() };
+	
+	/*m_pPinkButton1Lvl1->Update(boundsFire, boundsWater);
+	m_pPinkButton2Lvl1->Update(boundsFire, boundsWater);
+	const bool buttonPinkPressed{ AnyPressed(m_pPinkButton1Lvl1, m_pPinkButton2Lvl1) };
+	m_pPinkPlatformLvl1->Update(elapsedSec, buttonPinkPressed, m_CurrLevelCollision);*/
+	for (const ButtonLink& link : m_ButtonLinksLvl1) {
+		UpdateButtonPlatform(elapsedSec, link.pButton1, link.pButton2, link.pPlatform, boundsFire, boundsWater);
+	}
+
 
 	///Yellow Lever
-	m_pYellowLeverLvl1->Update(elapsedSec, boundsFire, boundsWater, m_CurrLevelCollision);
 	/*bool leverYellowPressed{ false };
 	if (m_pYellowLeverLvl1->CheckLever()){	leverYellowPressed = true;	}
 	else { leverYellowPressed = false; }*/
+	/*m_pYellowLeverLvl1->Update(elapsedSec, boundsFire, boundsWater, m_CurrLevelCollision);
 	const bool leverYellowPressed{ m_pYellowLeverLvl1->CheckLever() };
-	m_pYellowPlatformLvl1->Update(elapsedSec, leverYellowPressed, m_CurrLevelCollision);
+	m_pYellowPlatformLvl1->Update(elapsedSec, leverYellowPressed, m_CurrLevelCollision);*/
+	for (const LeverLink& link : m_LeverLinksLvl1) {
+		UpdateLeverPlatform(elapsedSec, link.pLever1, link.pPlatform, boundsFire, boundsWater);
+	}
+
 }
 void LevelManager::UpdateLvl2(float elapsedSec)
 {
@@ -348,9 +352,8 @@ void LevelManager::UpdateLvl2(float elapsedSec)
 	//for (std::unique_ptr<Pickup>& pickUps : m_pPickupsLvl2)
 	for (const auto& pickUp : m_pPickupsLvl2) pickUp->PickUp(*m_pFireboy, *m_pWatergirl);
 	
-
 	//for (Liquid* liquids : m_pLiquidsLvl2)
-	for (auto& liquid : m_pLiquidsLvl2) liquid->Update(elapsedSec, m_pFireboy, m_pWatergirl);
+	for (auto& liquid : m_pLiquidsLvl2) liquid->Update(elapsedSec, *m_pFireboy, *m_pWatergirl);
 
 
 	m_pChainPlatform1Lvl2->Update(elapsedSec, *m_pFireboy, *m_pWatergirl, m_CurrLevelCollision);
@@ -384,7 +387,7 @@ void LevelManager::UpdateLvl3(float elapsedSec)
 	for (const auto& pickUp : m_pPickupsLvl3) pickUp->PickUp(*m_pFireboy, *m_pWatergirl);
 
 	//for (Liquid* liquids : m_pLiquidsLvl3)
-	for (auto& liquid : m_pLiquidsLvl3) liquid->Update(elapsedSec, m_pFireboy, m_pWatergirl);
+	for (auto& liquid : m_pLiquidsLvl3) liquid->Update(elapsedSec, *m_pFireboy, *m_pWatergirl);
 
 	//for (Fan* fans : m_pFans)
 	for (auto& fan : m_pFans) fan->Update(elapsedSec, *m_pFireboy, *m_pWatergirl);
@@ -405,7 +408,7 @@ void LevelManager::UpdatePlayers(float elapsedSec, MenuManager::GameState& menuS
 
 		}
 	}
-	m_pFireboy->HandleMovement(elapsedSec, m_LevelNumber);
+	m_pFireboy->HandleMovement(elapsedSec, m_CurrLvlNumber);
 	if (pStates[SDL_SCANCODE_LEFT])
 	{
 		m_pFireboy->SetMovementState(Player::MovementState::left);
@@ -425,7 +428,7 @@ void LevelManager::UpdatePlayers(float elapsedSec, MenuManager::GameState& menuS
 			m_pWatergirl->SetMovementState(Player::MovementState::jump);
 		}
 	}
-	m_pWatergirl->HandleMovement(elapsedSec, m_LevelNumber);
+	m_pWatergirl->HandleMovement(elapsedSec, m_CurrLvlNumber);
 	if (pStates[SDL_SCANCODE_A])
 	{
 		m_pWatergirl->SetMovementState(Player::MovementState::left);
@@ -448,8 +451,16 @@ void LevelManager::UpdateButtonPlatform(float elapsedSec, Button* pButton1, Butt
 {
 	pButton1->Update(boundsFire, boundsWater);
 	pButton2->Update(boundsFire, boundsWater);
-	const bool pressed{ pButton1->CheckButton() || pButton2->CheckButton() };
+	//const bool pressed{ pButton1->CheckButton() || pButton2->CheckButton() };
+	const bool pressed{ AnyPressed(pButton1, pButton2) };
 	pPlatform->Update(elapsedSec, pressed, m_CurrLevelCollision);
+}
+
+void LevelManager::UpdateLeverPlatform(float elapsedSec, Levers* pLever1, Platform* pPlatform, const Rectf& boundsFire, const Rectf& boundsWater)
+{
+	pLever1->Update(elapsedSec, boundsFire, boundsWater, m_CurrLevelCollision);
+	const bool leverPressed{ pLever1->CheckLever() };
+	pPlatform->Update(elapsedSec, leverPressed, m_CurrLevelCollision);
 }
 
 
@@ -518,19 +529,19 @@ void LevelManager::ChangeLevel(const int level)
 	switch (level)
 	{
 	case 1:
-		m_LevelNumber = 1;
+		m_CurrLvlNumber = 1;
 		m_CurrLevelCollision = m_Level1Collision;
 		m_pFinalDoors->SetPosition(Vector2f{ m_ViewPort.width * 0.93f, m_ViewPort.height * 1.056f }, Vector2f{ m_ViewPort.width * 1.01f, m_ViewPort.height * 1.056f });
 		static_assert(static_cast<int>(MenuManager::Level::Level1) == 1, "Level enum must match level numbers");
 		break;
 	case 2:
-		m_LevelNumber = 2;
+		m_CurrLvlNumber = 2;
 		m_CurrLevelCollision = m_Level2Collision;
 		m_pFinalDoors->SetPosition(Vector2f{ m_ViewPort.width * 0.12f, m_ViewPort.height * 1.047f }, Vector2f{ m_ViewPort.width * 0.2f, m_ViewPort.height * 1.047f });
 		static_assert(static_cast<int>(MenuManager::Level::Level2) == 2, "Level enum must match level numbers");
 		break;
 	case 3:
-		m_LevelNumber = 3;
+		m_CurrLvlNumber = 3;
 		m_CurrLevelCollision = m_Level3Collision;
 		m_pFinalDoors->SetPosition(Vector2f{ m_ViewPort.width * 0.35f, m_ViewPort.height * 0.53f }, Vector2f{ m_ViewPort.width * 0.71f, m_ViewPort.height * 0.53f });
 		static_assert(static_cast<int>(MenuManager::Level::Level3) == 3, "Level enum must match level numbers");
@@ -540,7 +551,7 @@ void LevelManager::ChangeLevel(const int level)
 }
 int LevelManager::GetCurrentLevel() const
 {
-	return m_LevelNumber;
+	return m_CurrLvlNumber;
 }
 
 Vector2f LevelManager::GetFireboyPosition() const
@@ -557,16 +568,17 @@ const std::vector<std::vector<Vector2f>>& LevelManager::GetCurrLevelCollision() 
 	return m_CurrLevelCollision;
 }
 
-LevelManager::~LevelManager()
+LevelManager::~LevelManager() = default;
+/*LevelManager::~LevelManager() 
 {
-	CleanupLvl1();
-	CleanupLvl2();
+	//CleanupLvl1();
+	//CleanupLvl2();
 	//CleanupLvl3();
-	delete m_pFinalDoors;
+	//delete m_pFinalDoors;
 	delete m_pFireboy;
 	delete m_pWatergirl;
-}
-void LevelManager::CleanupLvl1()
+}*/
+/*void LevelManager::CleanupLvl1()
 {
 	delete m_pPinkButton1Lvl1;
 	delete m_pPinkButton2Lvl1;
@@ -577,7 +589,7 @@ void LevelManager::CleanupLvl1()
 
 	delete m_pCubeLvl1;
 
-	/*for (Pickup* pickUps : m_pPickupsLvl1)
+	for (Pickup* pickUps : m_pPickupsLvl1)
 	{
 		delete pickUps;
 	}
@@ -585,13 +597,11 @@ void LevelManager::CleanupLvl1()
 	for (Liquid* liquids : m_pLiquidsLvl1)
 	{
 		delete liquids;
-	}*/
-}
+	}
+}*/
+/*
 void LevelManager::CleanupLvl2()
 {
-	///DELETE THIS
-	/*delete m_pWhitePlatform1Lvl2;
-	delete m_pWhitePlatform2Lvl2;*/
 	delete m_pChainPlatform1Lvl2;
 	delete m_pChainPlatform2Lvl2;
 
@@ -603,7 +613,7 @@ void LevelManager::CleanupLvl2()
 	delete m_pGreenPlatformLvl2;
 
 
-	/*for (Pickup* pickUps : m_pPickupsLvl2)
+	for (Pickup* pickUps : m_pPickupsLvl2)
 	{
 		delete pickUps;
 	}
@@ -611,9 +621,8 @@ void LevelManager::CleanupLvl2()
 	for (Liquid* liquids : m_pLiquidsLvl2)
 	{
 		delete liquids;
-	}*/
+	}
 }
-/*
 void LevelManager::CleanupLvl3()
 {
 	for (Pickup* pickUps : m_pPickupsLvl3)

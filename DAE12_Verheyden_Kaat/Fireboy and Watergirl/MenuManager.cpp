@@ -7,10 +7,10 @@
 #include "SoundEffect.h"
 #include "LevelManager.h"
 
-int MenuManager::m_NumOfMenus{};
+//int MenuManager::m_NumOfMenus{};
 Rectf MenuManager::m_DstRectMenu{};
 //Texture* MenuManager::m_pImgMenu{};
-std::weak_ptr<Texture> MenuManager::s_SharedMenuImg{};
+//std::weak_ptr<Texture> MenuManager::s_SharedMenuImg{};
 
 MenuManager::MenuManager(const Rectf& viewPort)
 	: m_pSettingsButton{ new MenuButton{Vector2f(viewPort.width * 0.05f,viewPort.height * 0.065f), 200, 70, 4}}	

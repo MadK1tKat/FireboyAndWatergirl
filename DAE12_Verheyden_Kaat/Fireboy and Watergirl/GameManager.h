@@ -46,13 +46,17 @@ private:
 	//LevelManager* m_pLevelManager{};
 	std::unique_ptr<LevelManager> m_pLevelManager{std::make_unique<LevelManager>(m_ViewPort)};
 	
-	Player* m_pMenuFireboy{}, * m_pMenuWatergirl{};
-	Camera* m_pCamera{};
-	MenuManager* m_pMenuManager{};
-	const Texture* m_pLevelBackground{ new Texture{"Brick_Background.png"} };
-	const Texture* m_pLevel1Foreground{ new Texture{"Level_1_Foreground.png"} };
-	const Texture* m_pLevel2Foreground{ new Texture{"Level_2_Foreground.png"} };
-	const Texture* m_pLevel3Foreground{ new Texture{"Level_3_Foreground.png"} };
+	//Player* m_pMenuFireboy{};
+	std::unique_ptr<Player> m_pMenuFireboy{};
+	std::unique_ptr<Player> m_pMenuWatergirl{};
+	std::unique_ptr<Camera> m_pCamera{};
+	std::unique_ptr<MenuManager> m_pMenuManager{};
+	
+	//const Texture* m_pLevelBackground{ new Texture{"Brick_Background.png"} };
+	std::unique_ptr<const Texture> m_pLevelBackground{ std::make_unique<const Texture>("Brick_Background.png") };
+	std::unique_ptr<const Texture> m_pLevel1Foreground{ std::make_unique<const Texture>("Level_1_Foreground.png") };
+	std::unique_ptr<const Texture> m_pLevel2Foreground{ std::make_unique<const Texture>("Level_2_Foreground.png") };
+	std::unique_ptr<const Texture> m_pLevel3Foreground{ std::make_unique<const Texture>("Level_3_Foreground.png") };
 
 	bool m_Win{ false };
 	

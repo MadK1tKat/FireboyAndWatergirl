@@ -1,5 +1,6 @@
 #pragma once
 #include "GameObject.h"
+#include <array>
 class SoundEffect;
 class vector;
 
@@ -49,12 +50,12 @@ private:
 	
 	Vector2f m_Velocity{};
 	//const float m_Speed{ 160.f };				//constexpr == implicitly const //static == shared by all players, not one copy each
-	static constexpr float m_Speed{ 160.f };	//constexpr == constant expression > guarantees the value is known at compile time and implies const
+	static constexpr float s_Speed{ 160.f };	//constexpr == constant expression > guarantees the value is known at compile time and implies const
 	bool m_IsGrounded{false};
 	int m_NumFramesHead{};
 	int m_NumColsHead{};
 
-	static constexpr int s_BodyCols{ 9 };    // columns in the walking sprite sheet
+	static constexpr int s_BodyCols{ 9 };   
 	static constexpr int s_BodyRows{ 1 };
 	static constexpr int s_BodyFrames{ 9 };
 	static constexpr int s_DrawScale{ 3 };
@@ -74,11 +75,13 @@ private:
 	bool m_EndSequence{ };
 
 	std::vector<SoundEffect*> m_SoundEffects;
+	//std::array<SoundEffect*, 3> m_SoundEffects{ new SoundEffect{ "Sounds/SE_Jump_fb.mp3" } , new SoundEffect{ "Sounds/SE_Jump_wg.mp3" }, new SoundEffect{ "Sounds/SE_Death.wav" } };
 	enum SoundIndex {
 		jumpFireSound = 0,    
 		jumpWaterSound = 1,   
 		deathSound = 2        
 	};
+	static constexpr int s_SoundVolume{ 20 };
 	
 	void CollisionUpdate(float elapsedSec, const std::vector<std::vector<Vector2f>>& groundVertices);
 	void UpdateAnimations(float elapsedSec);

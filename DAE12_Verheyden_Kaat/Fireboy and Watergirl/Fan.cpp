@@ -2,28 +2,33 @@
 #include "Fan.h"
 #include "Player.h"
 
-Texture* Fan::m_pImg;
-int Fan::m_NumOfFans;
+//Texture* Fan::m_pImg;
+//int Fan::m_NumOfFans;
 
 Fan::Fan(Vector2f position)
 	: GameObject("Fan_White", 1, 1, Rectf(position.x, position.y, 166*0.7f, 60 * 0.7f))
 	, m_WindBounds{Rectf(position.x, position.y+40.f, 166 * 0.7f, 321)}
 {
-	m_NumOfFans++;
+	/*m_NumOfFans++;
 	if (m_pImg == nullptr)
 	{
 		m_pImg = new Texture{ "Fan_Wind.png" };
+	}*/
+	m_pImg = s_pSharedImg.lock();
+	if (!m_pImg) {
+		m_pImg = std::make_shared<Texture>("Fan_Wind.png");
+		s_pSharedImg = m_pImg;
 	}
 }
 
-Fan::~Fan()
-{
-	m_NumOfFans--;
-	if (m_NumOfFans == 0)
-	{
-		delete m_pImg;
-	}
-}
+//Fan::~Fan()
+//{
+//	m_NumOfFans--;
+//	if (m_NumOfFans == 0)
+//	{
+//		delete m_pImg;
+//	}
+//}
 
 void Fan::Draw() const
 {

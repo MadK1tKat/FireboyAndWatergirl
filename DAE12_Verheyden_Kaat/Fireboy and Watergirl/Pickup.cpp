@@ -3,8 +3,8 @@
 #include "SoundEffect.h"
 #include "Player.h"
 
-int Pickup::m_NumOfPickups{};
-SoundEffect* Pickup::m_pPickupSound{};
+//int Pickup::m_NumOfPickups{};
+//SoundEffect* Pickup::m_pPickupSound{};
 
 Pickup::Pickup(const Vector2f& position, const TypeObjects& color) //const std::string& path)
 	: GameObject{ "Gameobject_Diamonds", 3,3, Rectf(position.x, position.y,0,0)}, 
@@ -15,22 +15,26 @@ Pickup::Pickup(const Vector2f& position, const TypeObjects& color) //const std::
 	m_Bounds.width = m_pSprite->GetFrameWidth()* multiplier;
 	m_Bounds.height = m_pSprite->GetFrameHeight()* multiplier;
 
-	m_NumOfPickups++;
+	/*m_NumOfPickups++;
 	if (m_pPickupSound == nullptr)
 	{
 		m_pPickupSound = new SoundEffect{ "Sounds/SE_Diamond_Pickup.wav" };
 		m_pPickupSound->SetVolume(20);
-	}
-}
-Pickup::~Pickup()
-{
-	m_NumOfPickups--;
-	if (m_NumOfPickups == 0)
+	}*/
+	if (!m_pPickupSound)
 	{
-		delete m_pPickupSound;
+		m_pPickupSound = std::make_unique<SoundEffect>("Sounds/SE_Diamond_Pickup.wav");
 	}
-	
 }
+//Pickup::~Pickup()
+//{
+//	m_NumOfPickups--;
+//	if (m_NumOfPickups == 0)
+//	{
+//		delete m_pPickupSound;
+//	}
+//	
+//}
 
 void Pickup::Draw() const
 {

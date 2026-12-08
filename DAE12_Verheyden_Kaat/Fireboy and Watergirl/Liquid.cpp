@@ -12,9 +12,9 @@ Liquid::Liquid(const TypeObjects& type, const Vector2f& pos, const Size& size)
 	m_Bounds.height = m_pSprite->GetFrameHeight() * sizeImg;
 }
 
-Liquid::~Liquid()
-{
-}
+//Liquid::~Liquid()
+//{
+//}
 
 void Liquid::Draw() const
 {
@@ -25,24 +25,24 @@ void Liquid::Draw() const
 		m_pSprite->Draw(newBounds);
 	}
 }
-void Liquid::Update(float elapsedSec, Player* player1, Player* player2)
+void Liquid::Update(float elapsedSec, Player& player1, Player& player2)
 {
 	const int repeat{ int(m_Size) * 2 };
 	const int smaller{8};
 	const Rectf bounds{ m_Bounds.left+ smaller, m_Bounds.bottom+ smaller, m_Bounds.width* repeat - smaller*2, m_Bounds.height - smaller*2 };
 
-	if (utils::IsOverlapping(bounds, player1->GetBounds()))
+	if (utils::IsOverlapping(bounds, player1.GetBounds()))
 	{
-		if (player1->GetType() != m_Type)
+		if (player1.GetType() != m_Type)
 		{
-			player1->Dies();
+			player1.Dies();
 		}
 	}
-	if (utils::IsOverlapping(bounds, player2->GetBounds()))
+	if (utils::IsOverlapping(bounds, player2.GetBounds()))
 	{
-		if(player2->GetType() != m_Type)
+		if(player2.GetType() != m_Type)
 		{
-			player2->Dies();
+			player2.Dies();
 		}
 	}
 

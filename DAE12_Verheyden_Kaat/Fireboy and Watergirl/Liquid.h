@@ -14,11 +14,11 @@ public:
 	Liquid& operator=(const Liquid& otherLiquid) = delete;
 	explicit Liquid(Liquid&& otherLiquid) = delete;
 	Liquid& operator=(Liquid&& otherLiquid) = delete;
-	virtual ~Liquid() override;
+	//virtual ~Liquid() override;
 
 	virtual void Draw() const override;
 	//virtual void Update(float elapsedSec) override;
-	void Update(float elapsedSec,  Player* player1, Player* player2);
+	void Update(float elapsedSec,  Player& player1, Player& player2);
 	
 private:
 	const TypeObjects m_Type{};

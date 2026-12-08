@@ -11,7 +11,7 @@ public:
 	Pickup& operator=(const Pickup& rhs) = delete;
 	explicit Pickup(Pickup&& rhs) = delete;
 	Pickup& operator=(Pickup&& rhs) = delete;
-	virtual ~Pickup() override;
+	//virtual ~Pickup() override;
 	
 	virtual void Draw() const override;
 	bool CheckPickedUp() const;
@@ -20,7 +20,7 @@ public:
 private:
 	bool m_PickedUp{ false };
 	TypeObjects m_Color;
-	static SoundEffect* m_pPickupSound;
-	static int m_NumOfPickups;
+	static inline std::unique_ptr<SoundEffect> m_pPickupSound;
+	//static int m_NumOfPickups;
 };
 

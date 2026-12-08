@@ -4,44 +4,52 @@
 #include "Player.h"
 #include "SoundEffect.h"
 
-Texture* FinalDoors::m_pImg;
-int FinalDoors::m_NumOfDoors{};
-SoundEffect* FinalDoors::m_pDoorSound{};
+//Texture* FinalDoors::m_pImg;
+//int FinalDoors::m_NumOfDoors{};
+//SoundEffect* FinalDoors::m_pDoorSound{};
 
 FinalDoors::FinalDoors(Vector2f posFireDoor, Vector2f posWaterDoor)
 	: m_PositionFire{ posFireDoor }, m_PositionWater{ posWaterDoor }
 	, m_DoorOpeningFire{1.f}
 	, m_DoorOpeningWater{1.f}
-	, m_pSpriteWater{ new Sprite{ "EndSequence_Watergirl", 25, 25 }}
-	, m_pSpriteFire{ new Sprite{ "EndSequence_Fireboy", 25, 25 }}
+	, m_pSpriteWater{ std::make_unique<Sprite>("EndSequence_Watergirl", 25, 25 )}
+	, m_pSpriteFire{ std::make_unique<Sprite>( "EndSequence_Fireboy", 25, 25 )}
 	, m_WaitCounterEnd { 0 }
 {
-	m_NumOfDoors++;
+	/*m_NumOfDoors++;
 	if (m_pImg == nullptr)
 	{
 		m_pImg = new Texture{ "GameObject_Doors.png" };
+	}*/
+	m_pImg = s_pSharedImg.lock();
+	if (!m_pImg) {
+		m_pImg = std::make_shared<Texture>("GameObject_Doors.png");
+		s_pSharedImg = m_pImg;
 	}
-	if (m_pDoorSound == nullptr)
+	/*if (m_pDoorSound == nullptr)
 	{
 		m_pDoorSound = new SoundEffect{ "Sounds/SE_Platform.wav" };
+		m_pDoorSound->SetVolume(20);
+	}*/
+	if (!m_pDoorSound)
+	{
+		m_pDoorSound = std::make_unique<SoundEffect>("Sounds/SE_Platform.wav" );
 		m_pDoorSound->SetVolume(20);
 	}
 	m_FrameWidth = m_pImg->GetWidth() * 0.5f ;
 	m_FrameHeight = m_pImg->GetHeight() * 0.5f;
 }
-
-FinalDoors::~FinalDoors()
-{
-	m_NumOfDoors--;
-	if (m_NumOfDoors == 0)
-	{
-		delete m_pImg;
-		delete m_pDoorSound;
-	}
-	delete m_pSpriteWater;
-	delete m_pSpriteFire;
-}
-
+//FinalDoors::~FinalDoors()
+//{
+//	m_NumOfDoors--;
+//	if (m_NumOfDoors == 0)
+//	{
+//		delete m_pImg;
+//		delete m_pDoorSound;
+//	}
+//	delete m_pSpriteWater;
+//	delete m_pSpriteFire;
+//}
 void FinalDoors::Draw() const
 {
 	const float size{ 0.77f };

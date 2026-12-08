@@ -11,16 +11,19 @@ Player::Player(const std::string& namePlayer, const Vector2f& position)
 	, m_EndSequence{ false }
 	, m_MovementState{ MovementState::none }
 {
+	static_assert(s_BodyFrames <= s_BodyCols, "Walking sheet needs at least as many columns as frames");
+	
 	m_Bounds.width = m_pSprite->GetTextureBounds().width / (s_BodyCols * s_DrawScale);
 	m_Bounds.height = m_pSprite->GetTextureBounds().height / (s_BodyRows * s_DrawScale);
 
 	m_SoundEffects.push_back(new SoundEffect{ "Sounds/SE_Jump_fb.mp3" });
 	m_SoundEffects.push_back(new SoundEffect{ "Sounds/SE_Jump_wg.mp3" });
 	m_SoundEffects.push_back(new SoundEffect{ "Sounds/SE_Death.wav" });
+	
 
 	for (SoundEffect*& effect : m_SoundEffects)
 	{
-		effect->SetVolume(20);
+		effect->SetVolume(s_SoundVolume);
 	}
 
 	if (namePlayer == "Fireboy") {
@@ -124,7 +127,7 @@ void Player::UpdateMenu(float elapsedSec)
 }
 void Player::CollisionUpdate(float elapsedSec, const std::vector<std::vector<Vector2f>>& groundVertices)
 {
-	float const gravity{ m_Speed * elapsedSec };
+	float const gravity{ s_Speed * elapsedSec };
 	utils::HitInfo hitInfo{};
 
 	//float maxSlopeCos{ .707f }; //45°
@@ -153,7 +156,7 @@ void Player::CollisionUpdate(float elapsedSec, const std::vector<std::vector<Vec
 
 			if (groundDot < slideThreshhold && groundDot > 0)
 			{
-				float slideSpeed{ m_Speed * .67f };
+				float slideSpeed{ s_Speed * .67f };
 				m_Bounds.left += hitInfo.normal.x * slideSpeed * elapsedSec;
 			}
 		}
@@ -229,18 +232,18 @@ void Player::HandleMovement(float elapsedSec, int level)
 			break;
 		}
 		m_AnimationState = AnimationState::up;
-		m_Bounds.bottom += elapsedSec * m_Speed;
+		m_Bounds.bottom += elapsedSec * s_Speed;
 		switch (level)
 		{
 		case 1:
 		case 2:
-			m_Velocity.y = m_Speed * 2.8f;
+			m_Velocity.y = s_Speed * 2.8f;
 			break;
 		case 3:
-			m_Velocity.y = m_Speed * 1.7f;
+			m_Velocity.y = s_Speed * 1.7f;
 			break;
 		}
-		m_BoundsHead.bottom += elapsedSec * m_Speed;
+		m_BoundsHead.bottom += elapsedSec * s_Speed;
 		m_IsGrounded = false;
 		break;
 	case MovementState::none:
@@ -250,15 +253,15 @@ void Player::HandleMovement(float elapsedSec, int level)
 		break;
 	case MovementState::left:
 		m_AnimationState = AnimationState::left;
-		m_Velocity.x = (-m_Speed);
-		m_Bounds.left -= elapsedSec * m_Speed;
-		m_BoundsHead.left -= elapsedSec * m_Speed;
+		m_Velocity.x = (-s_Speed);
+		m_Bounds.left -= elapsedSec * s_Speed;
+		m_BoundsHead.left -= elapsedSec * s_Speed;
 		break;
 	case MovementState::right:
 		m_AnimationState = AnimationState::right;
-		m_Velocity.x = m_Speed;
-		m_Bounds.left += elapsedSec * m_Speed;
-		m_BoundsHead.left += elapsedSec * m_Speed;
+		m_Velocity.x = s_Speed;
+		m_Bounds.left += elapsedSec * s_Speed;
+		m_BoundsHead.left += elapsedSec * s_Speed;
 		break;
 	}
 

@@ -9,11 +9,11 @@
 
 GameManager::GameManager(Rectf viewPort)
 	: m_ViewPort{ viewPort }, 
-	m_pCamera{ new Camera{viewPort.width, viewPort.height} },
-	m_pMenuFireboy{ new Player{"Fireboy", Vector2f(300,250)} },
-	m_pMenuWatergirl{ new Player{"WaterGirl", Vector2f(400,250) } },
-	m_pLevelManager{ new LevelManager{viewPort} },
-	m_pMenuManager{ new MenuManager{viewPort} }
+	m_pCamera{ std::make_unique<Camera>(viewPort.width, viewPort.height) },
+	m_pMenuFireboy{ std::make_unique<Player>("Fireboy", Vector2f(300,250)) },
+	m_pMenuWatergirl{ std::make_unique<Player>("WaterGirl", Vector2f(400,250)) },
+	m_pLevelManager{std::make_unique<LevelManager>(viewPort) },
+	m_pMenuManager{ std::make_unique<MenuManager>(viewPort) }
 {
 }
 void GameManager::Draw() const
@@ -107,28 +107,28 @@ void GameManager::Update(float elapsedSec)
 		break;
 	}
 }
-GameManager::~GameManager()
-{
-	//delete m_pSelectMenu;
-	//m_pSelectMenu = nullptr;
-	//delete m_pStartMenu;
-	//m_pStartMenu = nullptr;
-
-	delete m_pLevelBackground;
-	m_pLevelBackground = nullptr;
-	delete m_pLevel1Foreground;
-	m_pLevel1Foreground = nullptr;
-	delete m_pLevel2Foreground;
-	m_pLevel2Foreground = nullptr;
-	delete m_pLevel3Foreground;
-	m_pLevel3Foreground = nullptr;
-	
-	delete m_pMenuFireboy;
-	delete m_pMenuWatergirl;
-	delete m_pCamera;
-	//delete m_pLevelManager;
-	delete m_pMenuManager;
-}
+GameManager::~GameManager() = default;
+//{
+//	//delete m_pSelectMenu;
+//	//m_pSelectMenu = nullptr;
+//	//delete m_pStartMenu;
+//	//m_pStartMenu = nullptr;
+//
+//	delete m_pLevelBackground;
+//	m_pLevelBackground = nullptr;
+//	delete m_pLevel1Foreground;
+//	m_pLevel1Foreground = nullptr;
+//	delete m_pLevel2Foreground;
+//	m_pLevel2Foreground = nullptr;
+//	delete m_pLevel3Foreground;
+//	m_pLevel3Foreground = nullptr;
+//	
+//	delete m_pMenuFireboy;
+//	delete m_pMenuWatergirl;
+//	delete m_pCamera;
+//	//delete m_pLevelManager;
+//	delete m_pMenuManager;
+//}
 
 void GameManager::UpdateLevel(float elapsedSec)
 {

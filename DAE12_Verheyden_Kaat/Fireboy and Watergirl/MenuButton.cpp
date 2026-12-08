@@ -1,17 +1,22 @@
 #include "pch.h"
 #include "MenuButton.h"
 #include <utils.h>
-Texture* MenuButton::m_pTexture{};
-int MenuButton::m_NumberOfButtons{};
+//Texture* MenuButton::m_pTexture{};
+//int MenuButton::m_NumberOfButtons{};
 
 MenuButton::MenuButton(const Vector2f& position, float width, float height, int numFrame)
 	: m_Bounds {position.x - width/2, position.y - height/2, width, height}
 {
-	m_NumberOfButtons++;
+	/*m_NumberOfButtons++;
 	if (m_pTexture == nullptr)
 	{
 		m_pTexture = new Texture{ "Menu_Buttons_Text.png" };
+	}*/
+	if (!m_pTexture)
+	{
+		m_pTexture = std::make_shared<Texture>("Menu_Buttons_Text.png");
 	}
+
 	const int cols{3}, rows{ 5 };
 	const float frameWidth{ m_pTexture->GetWidth() / cols };
 	const float frameHeight{ m_pTexture->GetHeight() / rows };
@@ -29,15 +34,15 @@ MenuButton::MenuButton(const Vector2f& position, float width, float height, int 
 	m_ScrRect = Rectf(GetColumn * frameWidth, GetRow * frameHeight, frameWidth, frameHeight* multiplierBack);
 }
 
-MenuButton::~MenuButton()
-{
-	m_NumberOfButtons--;
-	if (m_NumberOfButtons == 0)
-	{
-		delete m_pTexture;
-		m_pTexture = nullptr;
-	}
-}
+//MenuButton::~MenuButton()
+//{
+//	m_NumberOfButtons--;
+//	if (m_NumberOfButtons == 0)
+//	{
+//		delete m_pTexture;
+//		m_pTexture = nullptr;
+//	}
+//}
 
 void MenuButton::Draw() const
 {

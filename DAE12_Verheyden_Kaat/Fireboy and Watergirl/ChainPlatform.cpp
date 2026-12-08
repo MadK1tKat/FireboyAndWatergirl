@@ -4,8 +4,8 @@
 #include "Texture.h"
 #include <iostream>
 
-Texture* ChainPlatform::m_pImg;
-int ChainPlatform::m_NumOfPlatform;
+//Texture* ChainPlatform::m_pImg;
+//int ChainPlatform::m_NumOfPlatform;
 const float ChainPlatform::m_Size{0.6f};
 const float ChainPlatform::m_HeightPlatform{193};
 const float ChainPlatform::m_WidthPlatform{25};
@@ -14,10 +14,15 @@ ChainPlatform::ChainPlatform(const Vector2f& position)
 	: m_Position{ position }
 	, m_BoundsChain{ Rectf{position.x , position.y , 0, 0} }
 {
-	m_NumOfPlatform++;
+	/*m_NumOfPlatform++;
 	if (m_pImg == nullptr)
 	{
 		m_pImg = new Texture{"GameObject_ChainPlatform.png"};
+	}*/
+	m_pImg = s_pSharedImg.lock();
+	if (!m_pImg) {
+		m_pImg = std::make_shared<Texture>("GameObject_Doors.png");
+		s_pSharedImg = m_pImg;
 	}
 	m_BoundsChain.width = (m_pImg->GetWidth() - m_WidthPlatform)* m_Size;
 	m_BoundsChain.left += (m_HeightPlatform *0.5f) * m_Size;
@@ -30,17 +35,15 @@ ChainPlatform::ChainPlatform(const Vector2f& position)
 	m_Collision.push_back(Vector2f{ position.x + m_BoundsPlatform.height, position.y});
 	m_Collision.push_back(Vector2f{ position.x + m_BoundsPlatform.height, position.y + m_BoundsPlatform.width });
 	m_Collision.push_back(Vector2f{ position.x, position.y + m_BoundsPlatform.width });
-
-	
 }
-ChainPlatform::~ChainPlatform()
-{
-	m_NumOfPlatform--;
-	if (m_NumOfPlatform == 0)
-	{
-		delete m_pImg;
-	}
-}
+//ChainPlatform::~ChainPlatform()
+//{
+//	m_NumOfPlatform--;
+//	if (m_NumOfPlatform == 0)
+//	{
+//		delete m_pImg;
+//	}
+//}
 void ChainPlatform::Reset()
 {
 	m_RotationDegrees = 0;

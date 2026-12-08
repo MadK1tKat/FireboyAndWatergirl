@@ -9,7 +9,7 @@ public:
 	MenuButton& operator=(const MenuButton& rhs) = delete;
 	explicit MenuButton(MenuButton&& rhs) = delete;
 	MenuButton& operator=(MenuButton&& rhs) = delete;
-	~MenuButton();
+	//~MenuButton();
 
 	void Draw() const;
 	void MouseClick(const Vector2f& mousePosition);
@@ -17,9 +17,10 @@ public:
 	bool CheckClicked() const;
 	void ResetButton();
 private:
-	bool m_Clicked{false};
-	static Texture* m_pTexture;
-	static int m_NumberOfButtons;
+	bool m_Clicked{ false };
+	//static Texture* m_pTexture;
+	static inline std::shared_ptr<Texture> m_pTexture;
+	//static int m_NumberOfButtons;
 	Rectf m_Bounds{};
 	Rectf m_ScrRect{};
 };

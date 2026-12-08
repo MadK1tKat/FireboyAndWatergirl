@@ -2,6 +2,7 @@
 #include <Texture.h>
 #include <utils.h>
 #include "Sprite.h"
+#include <memory>
 //class Sprite;
 
 
@@ -22,7 +23,7 @@ public:
 	GameObject& operator=(const GameObject& gameObject) = delete;
 	explicit GameObject(GameObject&& rhs) = delete;
 	GameObject& operator=(GameObject&& rhs) = delete;
-	virtual ~GameObject();
+	virtual ~GameObject() = default;
 
 	virtual void Draw() const;
 	void Draw(int numFrame) const;
@@ -33,7 +34,7 @@ public:
 	void SetPosition(const Vector2f& newPosition);
 
 protected:
-	Sprite* m_pSprite{};
+	std::unique_ptr<Sprite> m_pSprite{};
 	Rectf m_Bounds{};
 private:
 };
